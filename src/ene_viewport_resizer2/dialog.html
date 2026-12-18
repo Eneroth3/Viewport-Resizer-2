@@ -3,12 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <title>TITLE</title>
-    <script src="vendor/dialogs/jquery-1.12.4.js"></script>
-    <script src="vendor/dialogs/controls.js"></script>
     <link rel="stylesheet" type="text/css" href="vendor/dialogs/style.css">
     <script>
       // Disable context menu.
-      window.oncontextmenu = function (e) { e.preventDefault() }
+      // window.oncontextmenu = function (e) { e.preventDefault() }
 
       window.onerror = function(message, source, lineno, colno, error) {
         alert("source:" + lineno + ":" + colno + "\n\n" + message);
@@ -39,7 +37,7 @@
         sketchup.lock(state)
       }
 
-      $(document).ready(function() {
+      document.addEventListener("DOMContentLoaded", () => {
         window.width_input = document.getElementById('width');
         window.height_input = document.getElementById('height');
         window.ratio_input = document.getElementById('ratio');
@@ -54,7 +52,6 @@
         ratio_input.onkeydown = function(e) { if (e.key == 'Enter') sketchup.ratio(ratio_input.value) };
         ratio_lock_control.onclick = click_ratio_lock;
 
-        dlgInitControls();
         sketchup.ready();
 
         // REVIEW: Select value after it has been set, if it doesn't convolute
@@ -110,7 +107,7 @@
         <tr>
           <td><label for="ratio">Ratio</label></td>
           <td><input id="ratio" type="text" /></td>
-          <td><a href="javascript: void(0);" class="dlg-callback-pick_ratio">Pick...</a><Td>
+          <td><a href="javascript: void(0);" onclick="sketchup.pick_ratio()">Pick...</a><Td>
         </tr>
       </table>
     </div>

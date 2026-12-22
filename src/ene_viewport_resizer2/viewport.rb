@@ -44,23 +44,21 @@ module Eneroth
       def self.resize(width, height)
         if Sketchup.respond_to?(:resize_viewport)
           Sketchup.resize_viewport(Sketchup.active_model, width, height)
+        else
+          # Repeat a few times as changing window size can move around toolbar and
+          # make window chrome thicker.
+          3.times do
+            chrome_size = Window.size.zip(size).map { |w, v| w - v }
+            window_size = [width, height].zip(chrome_size).map { |v, c| v + c }
 
-          # HACK: resize_viewport does not trigger onViewChanged.
-          Dialog.onViewChanged(Sketchup.active_model.active_view) if Dialog.opened?
+            break if window_size == Window.size
 
-          return
+            Window.resize(*window_size)
+          end
         end
-
-        # Repeat a few times as changing window size can move around toolbar and
-        # make window chrome thicker.
-        3.times do
-          chrome_size = Window.size.zip(size).map { |w, v| w - v }
-          window_size = [width, height].zip(chrome_size).map { |v, c| v + c }
-
-          break if window_size == Window.size
-
-          Window.resize(*window_size)
-        end
+        
+        # HACK: resize_viewport does not trigger onViewChanged.
+        Dialog.onViewChanged(Sketchup.active_model.active_view) if Dialog.opened?
       end
 
       # Get viewport size.

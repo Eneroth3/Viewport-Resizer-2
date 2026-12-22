@@ -19,11 +19,11 @@ module Eneroth
       File.join(PLUGIN_ROOT, "main")
     )
 
-    EXTENSION.creator     = "Eneroth"
+    EXTENSION.creator     = "Christina Eneroth"
     EXTENSION.description =
       "Resize viewport."
-    EXTENSION.version     = "1.0.4"
-    EXTENSION.copyright   = "2020, #{EXTENSION.creator}"
+    EXTENSION.version     = "1.0.5"
+    EXTENSION.copyright   = "Copyright 2019-2026 Christina Eneroth"
     Sketchup.register_extension(EXTENSION, true)
   end
 end

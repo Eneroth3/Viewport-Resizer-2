@@ -43,7 +43,7 @@ module Eneroth
       # @return void
       def self.resize(width, height)
         if Sketchup.respond_to?(:resize_viewport)
-          Sketchup.resize_viewport(Sketchup.active_model, width, height)
+          Sketchup.resize_viewport(Sketchup.active_model, width, height, logical_pixels: true)
         else
           # Repeat a few times as changing window size can move around toolbar and
           # make window chrome thicker.

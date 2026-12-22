@@ -30,9 +30,13 @@ module Eneroth
         return if self.ratio == ratio
 
         # If desired ratio hasn't been reached, try reducing the large side.
-        ratio_ratio = ratio / self.ratio
-        ratio_ratio < 1 ? width *= ratio_ratio : height /= ratio_ratio
-        resize(width.to_i, height.to_i)
+        # HACK: Defer to let SU redraw window. Needed in SU 2027 but not 2020.
+        # Unknown when this changed.
+        UI.start_timer(0) do
+          ratio_ratio = ratio / self.ratio
+          ratio_ratio < 1 ? width *= ratio_ratio : height /= ratio_ratio
+          resize(width.to_i, height.to_i)
+        end
       end
 
       # Set viewport size.
@@ -56,7 +60,7 @@ module Eneroth
             Window.resize(*window_size)
           end
         end
-        
+
         # HACK: resize_viewport does not trigger onViewChanged.
         Dialog.onViewChanged(Sketchup.active_model.active_view) if Dialog.opened?
       end
